@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>台北座標互動地圖（更新版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; width: 100%; }
+    .map-label {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    const map = L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const points = [
+  ["14672",24.9288656923885,121.545126667652],
+["15152",24.9220354739083,121.545103025324],
+["14373",24.9334239848299,121.547387782997],
+["14513",24.9240049300968,121.544599909979],
+["14613",24.9220452036962,121.545081567652],
+["15573",24.9345856829033,121.554473838816],
+["14564",24.9239757411946,121.544610638816],
+["15154",24.9198283073709,121.547020525324],
+["14115",24.9181975003991,121.547368725324],
+["14195",24.9329963566001,121.554497825325],
+["14295",24.9416555581599,121.546772067652],
+["15306",24.924975110125,121.546379696488],
+["15646",24.9404919298039,121.546073394635],
+["15796",24.9230787317053,121.547886538816],
+["14287",24.9328273858193,121.554678423471],
+["15407",24.9233457718395,121.546148052307],
+["14008",24.9238316193918,121.544735982997],
+["15178",24.9176165904304,121.547695994634],
+["15428",24.9229797724174,121.54696635416],
+["14079",24.9396287177088,121.552755538816],
+["15039",24.9236906526087,121.544783167652],
+["14210",24.9392337320896,121.54862864067],
+["14220",24.9294531621957,121.54568870998],
+["15110",24.9196688377455,121.546961096488],
+["15300",24.9317166038293,121.555802282997],
+
+
+
+
+    ];
+
+    // 加上所有標記
+    const markers = [];
+    points.forEach(([name, lat, lon]) => {
+      const marker = L.marker([lat, lon])
+        .addTo(map)
+        .bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -10], className: 'map-label' });
+      markers.push([lat, lon]);
+    });
+
+    // 自動縮放到所有標記範圍
+    map.fitBounds(L.latLngBounds(markers));
+  </script>
+</body>
+</html>
